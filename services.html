@@ -65,11 +65,20 @@
   <section class="services-full">
     <div class="section-container">
 
+      <!-- SERVICE FILTER -->
+      <div class="filter-bar reveal" role="group" aria-label="Filter services by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="facials" aria-pressed="false">Facials</button>
+        <button type="button" class="filter-btn" data-filter="anti-aging" aria-pressed="false">Anti-Aging</button>
+        <button type="button" class="filter-btn" data-filter="renewal" aria-pressed="false">Skin Renewal</button>
+        <button type="button" class="filter-btn" data-filter="acne" aria-pressed="false">Acne</button>
+      </div>
+
       <!-- Category: Facials -->
       <div class="category-block">
         <h2 class="category-title reveal">Facials</h2>
         <div class="services-cards">
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="facials">
             <div class="srv-top">
               <h3 class="srv-name">Classic Facial</h3>
               <span class="srv-price">$85</span>
@@ -77,7 +86,7 @@
             <p class="srv-desc">A deep cleansing facial that removes impurities, unclogs pores, and leaves skin refreshed and balanced. Suitable for all skin types.</p>
             <span class="srv-duration">60 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="facials">
             <div class="srv-top">
               <h3 class="srv-name">Hydrating Facial</h3>
               <span class="srv-price">$95</span>
@@ -85,7 +94,7 @@
             <p class="srv-desc">Intense moisture replenishment for dry or dehydrated skin. Restores suppleness and glow using high-performance hydrating serums.</p>
             <span class="srv-duration">60 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="facials">
             <div class="srv-top">
               <h3 class="srv-name">Brightening Facial</h3>
               <span class="srv-price">$105</span>
@@ -93,7 +102,7 @@
             <p class="srv-desc">Targets dullness, uneven tone, and dark spots. Leaves skin visibly luminous and radiant after just one session.</p>
             <span class="srv-duration">75 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="facials">
             <div class="srv-top">
               <h3 class="srv-name">Sensitive Skin Facial</h3>
               <span class="srv-price">$90</span>
@@ -108,7 +117,7 @@
       <div class="category-block">
         <h2 class="category-title reveal">Anti-Aging</h2>
         <div class="services-cards">
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="anti-aging">
             <div class="srv-top">
               <h3 class="srv-name">Anti-Aging Facial</h3>
               <span class="srv-price">$120</span>
@@ -116,7 +125,7 @@
             <p class="srv-desc">Targets fine lines, wrinkles, and loss of firmness. Uses advanced techniques to stimulate collagen and restore a youthful appearance.</p>
             <span class="srv-duration">75 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="anti-aging">
             <div class="srv-top">
               <h3 class="srv-name">Lifting & Firming Treatment</h3>
               <span class="srv-price">$135</span>
@@ -124,7 +133,7 @@
             <p class="srv-desc">A professional firming protocol that tightens skin, defines facial contours, and visibly reduces signs of aging.</p>
             <span class="srv-duration">90 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="anti-aging">
             <div class="srv-top">
               <h3 class="srv-name">Eye Contour Treatment</h3>
               <span class="srv-price">$75</span>
@@ -139,7 +148,7 @@
       <div class="category-block">
         <h2 class="category-title reveal">Skin Renewal</h2>
         <div class="services-cards">
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="renewal">
             <div class="srv-top">
               <h3 class="srv-name">Chemical Peel</h3>
               <span class="srv-price">$110</span>
@@ -147,7 +156,7 @@
             <p class="srv-desc">Exfoliates damaged surface layers to reveal smoother, clearer skin. Improves texture, tone, and overall radiance.</p>
             <span class="srv-duration">60 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="renewal">
             <div class="srv-top">
               <h3 class="srv-name">Microdermabrasion</h3>
               <span class="srv-price">$100</span>
@@ -162,7 +171,7 @@
       <div class="category-block">
         <h2 class="category-title reveal">Acne & Blemishes</h2>
         <div class="services-cards">
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="acne">
             <div class="srv-top">
               <h3 class="srv-name">Acne Clarifying Facial</h3>
               <span class="srv-price">$95</span>
@@ -170,7 +179,7 @@
             <p class="srv-desc">Deep cleansing and purifying treatment for acne-prone skin. Unclogs pores, reduces breakouts, and calms inflammation.</p>
             <span class="srv-duration">60 min</span>
           </div>
-          <div class="srv-card reveal">
+          <div class="srv-card reveal" data-category="acne">
             <div class="srv-top">
               <h3 class="srv-name">Blemish Spot Treatment</h3>
               <span class="srv-price">$65</span>

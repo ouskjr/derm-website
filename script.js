@@ -36,9 +36,11 @@ document.querySelectorAll('#nav-links a').forEach((link) => {
 });
 
 // === SCROLL REVEAL (covers both .reveal and .reveal-clip) ===
+// threshold 0 + rootMargin instead of a ratio: clip-path'd elements report
+// a zero-area intersection, so a ratio threshold would never fire for them.
 const observer = new IntersectionObserver(
   (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
-  { threshold: 0.12 }
+  { threshold: 0, rootMargin: '0px 0px -8% 0px' }
 );
 document.querySelectorAll('.reveal, .reveal-clip').forEach((el) => observer.observe(el));
 
@@ -60,10 +62,37 @@ backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: '
   h1.style.opacity = '1';
   h1.style.transform = 'none';
 
+  // 300ms base delay keeps the headline in step with the hero stagger
   const words = h1.textContent.trim().split(/\s+/);
   h1.innerHTML = words
-    .map((word, i) => `<span class="word-span" style="animation-delay:${i * 80}ms">${word}</span>`)
+    .map((word, i) => `<span class="word-span" style="animation-delay:${300 + i * 80}ms">${word}</span>`)
     .join(' ');
+})();
+
+// === SERVICE FILTER (services page) ===
+(function initServiceFilter() {
+  const buttons = document.querySelectorAll('.filter-btn');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      buttons.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+
+      // Show matching cards, then hide any category block left empty
+      document.querySelectorAll('.srv-card').forEach((card) => {
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+      });
+      document.querySelectorAll('.category-block').forEach((block) => {
+        const hasVisible = [...block.querySelectorAll('.srv-card')].some((c) => c.style.display !== 'none');
+        block.style.display = hasVisible ? '' : 'none';
+      });
+    });
+  });
 })();
 
 // === 3D CARD TILT ===
